@@ -1,16 +1,19 @@
-import oneTimeActivityDetail from '@/components/insurances/oneTimeActivityInsurance/oneTimeActivityDetail.vue'
-import materialInsuranceDetail from '@/components/insurances/materialInsurance/materialInsuranceDetail.vue'
-import travelAssistanceDetail from '@/components/insurances/travelAssistance/travelAssistanceDetail.vue'
-import temporaryVehicleDetail from '@/components/insurances/tempCarInsurance/temporaryVehicleDetail.vue'
-import eventInsuranceDetail from '@/components/insurances/eventInsurance/eventInsuranceDetail.vue'
-import nonMemberDetail from '@/components/insurances/nonMembersInsurance/nonMemberDetail.vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
-import RequestInsurance from '../views/RequestInsurance.vue'
-import InsurancesHome from '../views/InsurancesHome.vue'
-import RequestClaim from '../views/RequestClaim.vue'
-import ClaimsHome from '../views/ClaimsHome.vue'
+// Dont lazy load landing page
 import StartView from '@/components/start.vue'
-import Home from '@/views/Home.vue'
+
+// Lazy load all other components
+const Home = () => import('../views/Home.vue')
+const RequestInsurance = () => import('../views/RequestInsurance.vue')
+const InsurancesHome = () => import('../views/InsurancesHome.vue')
+const RequestClaim = () => import('../views/RequestClaim.vue')
+const ClaimsHome = () => import('../views/ClaimsHome.vue')
+const oneTimeActivityDetail = () => import('@/components/insurances/oneTimeActivityInsurance/oneTimeActivityDetail.vue')
+const materialInsuranceDetail = () => import('@/components/insurances/materialInsurance/materialInsuranceDetail.vue')
+const travelAssistanceDetail = () => import('@/components/insurances/travelAssistance/travelAssistanceDetail.vue')
+const temporaryVehicleDetail = () => import('@/components/insurances/tempCarInsurance/temporaryVehicleDetail.vue')
+const eventInsuranceDetail = () => import('@/components/insurances/eventInsurance/eventInsuranceDetail.vue')
+const nonMemberDetail = () => import('@/components/insurances/nonMembersInsurance/nonMemberDetail.vue')
 
 const routes: any[] = [
   {

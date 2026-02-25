@@ -12,6 +12,14 @@ module.exports = {
       fullInstall: true,
     },
   },
+  devServer: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+      }
+    }
+  },
   configureWebpack: {
     resolve: {
       symlinks: false,
@@ -24,5 +32,18 @@ module.exports = {
         ),
       },
     },
+    optimization: {
+      splitChunks: {
+        chunks: 'all',
+        cacheGroups: {
+          vendor: {
+            test: /[\\/]node_modules[\\/]/,
+            name: 'vendors',
+            priority: 10,
+          },
+        },
+      },
+    },
   },
+  productionSourceMap: false, // Disable source maps in production for smaller bundle
 };
